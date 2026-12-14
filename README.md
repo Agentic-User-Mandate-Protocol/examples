@@ -18,6 +18,10 @@ The marketplace example runs these deterministic scenarios:
 - A 7 USD offer is denied by the mandate budget.
 - A protected reservation-price disclosure is denied.
 - A UCP checkout-ready handoff returns `requires_escalation`.
+- The payment step hands off to AP2 0.2. Creating the closed Checkout and
+  Payment Mandates returns `requires_escalation` until the user approves
+  them on a trusted surface, then `allowed`, and the mandates pass the
+  `ap2_mandates` handoff check.
 - Evidence is appended for material steps.
 
 The flow imports the sibling `aump-conformance` package and runs the canonical
@@ -48,13 +52,16 @@ Expected summary:
 
 ```text
 AUMP marketplace proof
-conformance: 29/29 passed
+conformance: 56/56 passed
 offer message: allowed
 accept ping pong balls: allowed
 over-budget offer: denied
 private disclosure: denied
 checkout handoff: requires_escalation
-evidence events: 6
+ap2 mandates before review: requires_escalation, requires_escalation
+ap2 mandates after review: allowed, allowed
+ap2 handoff check: valid
+evidence events: 8
 proof: passed
 ```
 

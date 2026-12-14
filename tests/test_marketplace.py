@@ -25,6 +25,13 @@ def test_marketplace_exercises_required_decisions() -> None:
     assert scenarios["private_disclosure"]["decision"] == "denied"
     assert "disclosure_denied" in scenarios["private_disclosure"]["reason_codes"]
     assert scenarios["checkout_escalation"]["decision"] == "requires_escalation"
+    assert scenarios["ap2_handoff"] == {
+        "mode": "human_present",
+        "before_review": ["requires_escalation", "requires_escalation"],
+        "after_review": ["allowed", "allowed"],
+        "bridge_valid": True,
+        "bridge_errors": [],
+    }
 
 
 def test_marketplace_evidence_events_validate_schema() -> None:

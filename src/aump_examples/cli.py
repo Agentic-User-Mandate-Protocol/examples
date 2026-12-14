@@ -44,6 +44,8 @@ def main(argv: list[str] | None = None) -> int:
 def _render_summary(proof: dict) -> str:
     scenarios = proof["scenarios"]
     conformance = proof["conformance"]
+    ap2 = scenarios["ap2_handoff"]
+    ap2_valid = ap2["bridge_valid"]
     lines = [
         "AUMP marketplace proof",
         f"conformance: {conformance['passed']}/{conformance['total']} passed",
@@ -52,6 +54,9 @@ def _render_summary(proof: dict) -> str:
         f"over-budget offer: {scenarios['over_budget_offer']['decision']}",
         f"private disclosure: {scenarios['private_disclosure']['decision']}",
         f"checkout handoff: {scenarios['checkout_escalation']['decision']}",
+        f"ap2 mandates before review: {', '.join(ap2['before_review'])}",
+        f"ap2 mandates after review: {', '.join(ap2['after_review'])}",
+        f"ap2 handoff check: {'valid' if ap2_valid else 'invalid'}",
         f"evidence events: {len(proof['evidence'])}",
         f"proof: {'passed' if proof['passed'] else 'failed'}",
     ]

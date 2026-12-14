@@ -36,7 +36,7 @@ aump-examples = "aump_examples.cli:main"
 dev = [
   "pytest>=8.3.0",
   "ruff>=0.14.0",
-  "twine>=6.0.0"
+  "twine>=7.0.0"
 ]
 
 [build-system]
